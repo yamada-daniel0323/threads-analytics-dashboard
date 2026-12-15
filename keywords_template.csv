@@ -1,0 +1,5 @@
+﻿keyword,schedule,priority,isActive
+React開発,daily,high,true
+Next.js,weekly,normal,true
+TypeScript,monthly,normal,false
+JavaScript,manual,low,true

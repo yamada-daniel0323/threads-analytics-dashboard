@@ -1,0 +1,25 @@
+{
+    "title": "Threads Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "searchKeyword": {
+            "title": "検索キーワード",
+            "type": "string",
+            "description": "Threadsで検索するキーワードを指定してください。",
+            "default": "AI",
+            "example": "ビットコイン"
+        },
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "URLs to start with.",
+            "editor": "requestListSources",
+            "prefill": [
+                {
+                    "url": "https://www.threads.net/search"
+                }
+            ]
+        }
+    }
+}

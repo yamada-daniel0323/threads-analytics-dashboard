@@ -1,0 +1,32 @@
+{
+  "actorSpecification": 1,
+  "name": "scheduled-scraper",
+  "title": "Scheduled Threads Scraper",
+  "description": "Daily scheduled task to scrape Threads profiles for active keywords",
+  "version": "1.0.0",
+  "meta": {
+    "templateId": "node-puppeteer"
+  },
+  "input": {
+    "title": "Scheduled Scraper Configuration",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+      "nextjsBaseUrl": {
+        "title": "Next.js App Base URL",
+        "type": "string",
+        "description": "Base URL of your Next.js application",
+        "default": "https://your-app.vercel.app",
+        "example": "https://your-app.vercel.app"
+      },
+      "webhookSecret": {
+        "title": "Webhook Secret",
+        "type": "string",
+        "description": "Secret key for webhook authentication",
+        "isSecret": true
+      }
+    },
+    "required": ["nextjsBaseUrl", "webhookSecret"]
+  },
+  "dockerfile": "./Dockerfile"
+}

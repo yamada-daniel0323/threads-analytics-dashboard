@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "buildCommand": "prisma generate && prisma migrate deploy && next build",
+  "functions": {
+    "pages/api/**": {
+      "maxDuration": 60,
+      "memory": 1024
+    }
+  }
+}
