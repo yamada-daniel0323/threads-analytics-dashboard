@@ -2,7 +2,7 @@
 
 このドキュメントでは、Node.js常駐型スケジューラーからApify Scheduler + Webhook構成への移行手順を説明します。
 
-## 📋 概要
+## 概要
 
 ### 移行前（Node.js常駐型）
 - `scripts/scheduler.ts`がsetTimeoutを使用してメモリ上でスケジューリング
@@ -14,7 +14,7 @@
 - Next.jsはWebhook受信APIのみ提供
 - サーバレス環境でも安定稼働
 
-## 🚀 セットアップ手順
+## セットアップ手順
 
 ### 1. 環境変数の設定
 
@@ -54,7 +54,7 @@ APIFY_TOKEN=your-apify-token-here
 # ターミナルでCtrl+Cまたはプロセス終了
 ```
 
-## 📁 作成されたファイル
+## 作成されたファイル
 
 ### Apify Task関連
 - `apify/scheduled-scraper/src/main.js` - メインのApify Taskコード
@@ -70,7 +70,7 @@ APIFY_TOKEN=your-apify-token-here
 - `src/lib/utils/prisma-operations.ts` - Prisma操作関数
 - `scripts/scheduler.ts.backup` - 既存スケジューラーのバックアップ
 
-## 🔄 動作フロー
+## 動作フロー
 
 ### 自動実行（スケジュール）
 1. Apify Schedulerが設定時刻にApify Taskを実行
@@ -85,7 +85,7 @@ APIFY_TOKEN=your-apify-token-here
 3. ローカルのスクレイピング機能を使用
 4. 結果をデータベースに直接保存
 
-## 🔧 API仕様
+## API仕様
 
 ### Webhook受信API (`/api/run-webhook`)
 
@@ -115,7 +115,7 @@ APIFY_TOKEN=your-apify-token-here
 }
 ```
 
-## 🛠️ トラブルシューティング
+## トラブルシューティング
 
 ### Webhook認証エラー
 - `WEBHOOK_SECRET`が正しく設定されているか確認
@@ -130,7 +130,7 @@ APIFY_TOKEN=your-apify-token-here
 - Prisma接続設定を確認
 - データベーススキーマが最新か確認
 
-## 📊 監視とログ
+## 監視とログ
 
 ### Apify側
 - Apifyコンソールでタスク実行ログを確認
@@ -140,7 +140,7 @@ APIFY_TOKEN=your-apify-token-here
 - Vercelのログでwebhook受信状況を確認
 - データベースの`collectionHistory`テーブルで実行履歴を確認
 
-## 🔄 ロールバック手順
+## ロールバック手順
 
 移行に問題がある場合、以下の手順で元に戻せます：
 
@@ -148,7 +148,7 @@ APIFY_TOKEN=your-apify-token-here
 2. `scripts/scheduler.ts.backup`を`scripts/scheduler.ts`にリネーム
 3. `npm run scheduler`でローカルスケジューラーを再開
 
-## 📝 注意事項
+## 注意事項
 
 - 移行後は`scripts/scheduler.ts`は使用されません
 - 手動実行機能は引き続き利用可能です
